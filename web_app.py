@@ -15,6 +15,9 @@ st.title("人像抠图与证件照制作")
 st.caption("机器视觉应用技术课程设计 · 选题三 · GrabCut + 形态学 + 金字塔融合 + Streamlit")
 
 DB_DIR = "./tes_photo_fei_face_database"
+if not os.path.isdir(DB_DIR):
+    DB_DIR = "."
+
 img_files = sorted([
     f for f in os.listdir(DB_DIR)
     if f.lower().endswith((".jpg", ".jpeg", ".png", ".bmp"))
