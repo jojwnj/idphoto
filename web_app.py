@@ -169,8 +169,14 @@ with r2:
         type="primary",
         use_container_width=True,
     )
-
-# 直方图知识点（可选）
+# 直方图知识点（可选）：使用 matplotlib，避免 Altair 与 Python 3.14 兼容问题
 with st.expander("灰度直方图（直方图知识点）"):
+    import matplotlib.pyplot as plt
     gray, hist = roi.gray_histogram(img_bgr)
-    st.line_chart(hist.ravel())
+    fig, ax = plt.subplots(figsize=(6, 2.5))
+    ax.plot(hist.ravel())
+    ax.set_title("Grayscale Histogram")
+    ax.set_xlabel("Pixel Value")
+    ax.set_ylabel("Count")
+    st.pyplot(fig)
+    plt.close(fig)
